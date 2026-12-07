@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night League — Soccer</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #04080d; }
+  body { display: flex; align-items: center; justify-content: center; }
+  /* The game draws at a fixed 1280 x 720 and the page letterboxes it to the window. */
+  #game {
+    display: block;
+    width: min(100vw, 177.78vh);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #04080d;
+    touch-action: none;
+    outline: none;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" tabindex="0"
+  aria-label="Night League Soccer: an 11-a-side night match between Northside FC and Riverside United. Move with WASD or the arrow keys, hold Shift to sprint, Space to pass, J or click to shoot, Q to switch player, P to pause."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
